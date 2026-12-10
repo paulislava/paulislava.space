@@ -46,6 +46,7 @@
       "target": "api::tag.tag"
     },
     "featured": { "type": "boolean", "default": false },
+    "sortOrder": { "type": "integer" },
     "news": {
       "type": "relation",
       "relation": "manyToMany",

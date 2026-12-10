@@ -33,7 +33,7 @@ query GetFeaturedProjects {
 query GetAllProjects {
   projects(
     pagination: { limit: 100 }
-    sort: "createdAt:desc"
+    sort: ["sortOrder:asc", "createdAt:desc"]
     status: PUBLISHED
   ) {
     ...ProjectCardFields

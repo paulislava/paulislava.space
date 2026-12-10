@@ -58,11 +58,10 @@ export async function getFeaturedProjects(): Promise<Project[]> {
   return (data.projects ?? []) as unknown as Project[];
 }
 
-export async function getAllProjects(): Promise<Project[]> {
-  const data = await gqlQuery(GetAllProjectsDocument, undefined, {
-    tags: ['projects'],
-    revalidate: 3600,
-  });
+export async function getAllProjects(options?: { fresh?: boolean }): Promise<Project[]> {
+  const data = await gqlQuery(GetAllProjectsDocument, undefined, options?.fresh
+    ? { cache: 'no-store' }
+    : { tags: ['projects'], revalidate: 3600 });
   return (data.projects ?? []) as unknown as Project[];
 }
 

@@ -112,14 +112,14 @@ export default function ProjectsClient({ projects, allTags, allTechs, activeTag,
       {filtered.length === 0 ? (
         <p className="text-[#94a3b8] text-center py-24">Нет проектов с таким фильтром</p>
       ) : (
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((project) => {
             const cover = mediaUrl(project.cover, 'medium') ?? mediaUrl(project.cover) ?? DEFAULT_PROJECT_COVER;
             return (
               <Link
                 key={project.documentId}
                 href={`/projects/${project.slug}`}
-                className="glass rounded-2xl overflow-hidden group hover:border-[#6366f1]/40 transition-all duration-300 hover:-translate-y-1 flex flex-col break-inside-avoid mb-6"
+                className="glass rounded-2xl overflow-hidden group hover:border-[#6366f1]/40 transition-all duration-300 hover:-translate-y-1 flex flex-col"
               >
                 <div className="relative h-44 overflow-hidden">
                   <Image

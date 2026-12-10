@@ -5,6 +5,8 @@ import { getAllProjects } from '@/lib/strapi';
 import type { Tag, Technology } from '@/lib/strapi-types';
 import ProjectsClient from './ProjectsClient';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Проекты',
   alternates: { canonical: '/projects' },
@@ -27,7 +29,7 @@ export default async function ProjectsPage({ searchParams }: {
   const filters = await searchParams;
   const activeTag = (Array.isArray(filters.tag) ? filters.tag[0] : filters.tag) ?? null;
   const activeTech = (Array.isArray(filters.tech) ? filters.tech[0] : filters.tech) ?? null;
-  const projects = await getAllProjects();
+  const projects = await getAllProjects({ fresh: true });
 
   const allTags: Tag[] = uniqueBy(
     projects.flatMap((p) => p.tags),
